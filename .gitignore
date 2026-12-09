@@ -1,0 +1,13 @@
+node_modules
+__pycache__
+*.pyc
+venv
+.env
+uploads/*
+outputs/*
+data/*
+.DS_Store
+dist
+!uploads/.gitkeep
+!outputs/.gitkeep
+!data/.gitkeep

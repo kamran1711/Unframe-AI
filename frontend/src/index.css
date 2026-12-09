@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased transition-colors duration-200 selection:bg-[#e6005a]/30 selection:text-white;
+  }
+  html.dark body {
+    background-color: #0f1013;
+    color: #f1f5f9;
+  }
+  html.light body {
+    background-color: #ffffff;
+    color: #111114;
+  }
+}
+
+/* Custom dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Canvas dark dot-grid pattern */
+.bg-canvas-grid {
+  background-color: #07090e;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Canvas light dot-grid pattern */
+.bg-canvas-grid-light {
+  background-color: #f1f3f7;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(13, 18, 30, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-pill {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Dual-track waterfall marquee matching ClearCrowds */
+@keyframes cc2-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-cc2-marquee {
+  animation: cc2-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-cc2-marquee-reverse {
+  animation: cc2-marquee 52s linear infinite reverse;
+  will-change: transform;
+}
+

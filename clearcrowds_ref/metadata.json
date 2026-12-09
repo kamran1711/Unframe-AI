@@ -1,0 +1,6 @@
+{
+  "name": "ClearCrowds",
+  "description": "Any photo. Fixed in one click. Use AI to clean, retouch, and transform photos into the look you want, without opening a complex editor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
