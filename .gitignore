@@ -1,13 +1,43 @@
-node_modules
-__pycache__
-*.pyc
-venv
+# Dependencies & Virtual Environments
+node_modules/
+**/node_modules/
+venv/
+**/venv/
+.venv/
+
+# Python & Test Caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & Secret Files (NEVER commit real keys)
 .env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Build & IDE Artifacts
+dist/
+**/dist/
+*.log
+*.code-workspace
+.vscode/
+.DS_Store
+
+# Runtime Uploads, Outputs & Local DB Data
 uploads/*
 outputs/*
 data/*
-.DS_Store
-dist
+backend/uploads/*
+backend/outputs/*
+backend/data/*
 !uploads/.gitkeep
 !outputs/.gitkeep
 !data/.gitkeep
+!backend/uploads/.gitkeep
+!backend/outputs/.gitkeep
+!backend/data/.gitkeep
