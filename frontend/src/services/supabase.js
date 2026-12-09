@@ -73,7 +73,15 @@ export const supabaseService = {
     }
 
     try {
-      const res = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+      const redirectTo =
+        typeof window !== 'undefined' && window.location?.origin
+          ? `${window.location.origin}/login`
+          : '';
+      const signupUrl = redirectTo
+        ? `${SUPABASE_URL}/auth/v1/signup?redirect_to=${encodeURIComponent(redirectTo)}`
+        : `${SUPABASE_URL}/auth/v1/signup`;
+
+      const res = await fetch(signupUrl, {
         method: 'POST',
         headers: getHeaders(),
         body: JSON.stringify({
@@ -220,6 +228,33 @@ export const supabaseService = {
   },
 
   validateSession: async () => {
+    // Handle Supabase email verification / OAuth redirect hash (#access_token=...)
+    if (typeof window !== 'undefined' && window.location?.hash && window.location.hash.includes('access_token=')) {
+      try {
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        const hashToken = hashParams.get('access_token');
+        const hashRefresh = hashParams.get('refresh_token');
+        if (hashToken && supabaseService.isConfigured()) {
+          const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+            headers: getHeaders(hashToken)
+          });
+          if (res.ok) {
+            const verifiedUser = await res.json();
+            const newSession = {
+              access_token: hashToken,
+              refresh_token: hashRefresh || null,
+              user: verifiedUser
+            };
+            localStorage.setItem('unframe_auth_session', JSON.stringify(newSession));
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            return newSession;
+          }
+        }
+      } catch {
+        // Fall through to standard session check
+      }
+    }
+
     const session = supabaseService.getSession();
     if (!session?.access_token || !session?.user?.id) {
       localStorage.removeItem('unframe_auth_session');
